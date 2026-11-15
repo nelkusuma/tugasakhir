@@ -1,0 +1,22 @@
+{
+  "waktu": "2026-11-15T12:52:14",
+  "os": "Windows-10-10.0.26200-SP0",
+  "cpu": "Intel64 Family 6 Model 122 Stepping 8, GenuineIntel",
+  "cpu_count": 2,
+  "python": "3.11.9",
+  "torch": "2.2.2+cpu",
+  "torch_threads": 2,
+  "runs": 10,
+  "ram_gb": 3.92,
+  "sumber_frame": "kamera 0",
+  "frame_penuh_ms": 8064.385869976832,
+  "fps_perkiraan": 0.12400200289558726,
+  "rss_mb": 176.570368,
+  "waktu_muat_s": {
+    "mediapipe": 9.26,
+    "minifasnet_v1se": 0.2,
+    "minifasnet_v2": 0.13,
+    "cdcn": 0.22,
+    "facenet": 25.98
+  }
+}

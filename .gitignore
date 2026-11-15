@@ -1,0 +1,23 @@
+# lingkungan
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# data sensitif (embedding wajah mahasiswa) -- JANGAN di-commit
+data/*
+!data/.gitkeep
+*.db
+*.sqlite3
+
+# file model besar: simpan di Google Drive, bukan di GitHub
+models/*.pth
+models/*.task
+models/*.onnx
+!models/.gitkeep
+!models/README.md
+!models/fusion_params_*.json
+
+# lain-lain
+.streamlit/secrets.toml
+*.log

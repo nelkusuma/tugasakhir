@@ -1,0 +1,35 @@
+{
+  "split": "60-20-20",
+  "created": "2026-11-02T00:59:15",
+  "primary_norm": "minmax",
+  "w1_minifasnet": 0.15,
+  "w2_cdcn": 0.85,
+  "cdcn_normalization": {
+    "kind": "minmax",
+    "lo": 0.0,
+    "hi": 0.25489974
+  },
+  "decision_threshold": 0.46278503731132675,
+  "decision_rule": "live jika S_final >= decision_threshold",
+  "minifasnet": {
+    "ensemble": "rata-rata P(live) V1SE dan V2",
+    "input": "80x80, BGR, /255",
+    "ckpt_v1se": "/content/drive/MyDrive/skripsi/finetuned_models/finetuned_models_60-20-20/minifasnet_v1se_finetuned.pth",
+    "ckpt_v2": "/content/drive/MyDrive/skripsi/finetuned_models/finetuned_models_60-20-20/minifasnet_v2_finetuned.pth"
+  },
+  "cdcn": {
+    "input": "256x256, BGR, (x-127.5)/128",
+    "score": "rata-rata peta kedalaman 32x32",
+    "ckpt": "/content/drive/MyDrive/skripsi/cdcn_models/cdcn_60-20-20/cdcn_best_60-20-20.pth"
+  },
+  "alternative": {
+    "norm": "platt",
+    "w1_minifasnet": 0.4,
+    "cdcn_normalization": {
+      "kind": "platt",
+      "a": 74.71133675272844,
+      "b": -7.758527224742649
+    },
+    "decision_threshold": 0.6127568581802281
+  }
+}

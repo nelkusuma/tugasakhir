@@ -1,0 +1,14 @@
+# Python 3.11 (Windows 64-bit). Versi numpy/torch/Pillow dikunci karena facenet-pytorch 2.6.0
+# mensyaratkan torch >=2.2,<2.3, numpy <2, dan Pillow <10.3.
+numpy==1.26.4
+Pillow==10.2.0
+torch==2.2.2
+torchvision==0.17.2
+facenet-pytorch==2.6.0
+# mediapipe memakai opencv-contrib-python; JANGAN pasang opencv-python bersamaan
+opencv-contrib-python==4.11.0.86
+mediapipe>=0.10.30,<0.11
+streamlit>=1.50,<2
+pandas>=2.0
+psutil>=5.9
+pytest>=8.0
