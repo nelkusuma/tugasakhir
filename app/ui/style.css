@@ -1,0 +1,212 @@
+/* ================================================================
+   style.css — CSS global aplikasi absensi wajah
+   Semua warna pakai rgba semi-transparan agar cocok di tema
+   terang dan gelap tanpa @media prefers-color-scheme.
+   ================================================================ */
+
+/* ── Log panel: terminal monospace, auto-scroll tanpa JS ─────────
+   Trik column-reverse:
+     • .log-panel punya display:flex; flex-direction:column-reverse
+     • scroll-anchor berada di bawah secara otomatis
+     • item di-render terbaru-pertama (lihat components.py)
+       sehingga tampil di bawah secara visual                       */
+.log-panel {
+    display: flex;
+    flex-direction: column-reverse;
+    overflow-y: auto;
+    height: 300px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.775rem;
+    line-height: 1.55;
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 8px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+}
+
+.log-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.log-entry {
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #C8D0D9;
+}
+
+.log-ok    { color: #4EC96E; }
+.log-info  { color: #89B4FA; }
+.log-warn  { color: #F9C74F; }
+.log-error { color: #F28B82; }
+.log-spoof { color: #FFB86C; }
+
+/* ── Chip status berwarna ─────────────────────────────────────── */
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 4px 0;
+}
+.chip-ok      { background: rgba(52,168,83,0.18);  color: #2E7D32; border: 1px solid rgba(52,168,83,0.35); }
+.chip-info    { background: rgba(26,115,232,0.14); color: #1558B0; border: 1px solid rgba(26,115,232,0.30); }
+.chip-warn    { background: rgba(249,171,0,0.17);  color: #7A4A00; border: 1px solid rgba(249,171,0,0.35); }
+.chip-error   { background: rgba(234,67,53,0.16);  color: #B31412; border: 1px solid rgba(234,67,53,0.30); }
+.chip-spoof   { background: rgba(255,109,0,0.16);  color: #9C2800; border: 1px solid rgba(255,109,0,0.30); }
+.chip-neutral { background: rgba(154,160,166,0.16);color: #5F6368; border: 1px solid rgba(154,160,166,0.30); }
+
+/* ── Kartu hasil terakhir ─────────────────────────────────────── */
+.result-card {
+    background: rgba(26,115,232,0.07);
+    border: 1px solid rgba(26,115,232,0.20);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 6px;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+.result-card strong { font-size: 1rem; }
+.result-score-row {
+    display: flex;
+    gap: 20px;
+    margin-top: 6px;
+    font-size: 0.8rem;
+    opacity: 0.8;
+    flex-wrap: wrap;
+}
+
+/* ── Kartu "Siap Memindai" (state idle) ───────────────────────── */
+.ready-card {
+    background: rgba(26,115,232,0.06);
+    border: 1px solid rgba(26,115,232,0.18);
+    border-radius: 12px;
+    padding: 36px 24px;
+    text-align: center;
+    margin: 20px 0;
+}
+.ready-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+.ready-hint {
+    font-size: 0.875rem;
+    opacity: 0.75;
+    line-height: 1.6;
+}
+
+/* ── Stepper (Register & About) ────────────────────────────────── */
+.stepper {
+    display: flex;
+    align-items: flex-start;
+    overflow-x: auto;
+    margin: 14px 0 20px 0;
+    padding-bottom: 4px;
+}
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-width: 60px;
+}
+.step-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.82rem;
+    border: 2px solid rgba(26,115,232,0.4);
+    background: rgba(26,115,232,0.08);
+    color: rgba(26,115,232,0.9);
+}
+.step-circle.active {
+    background: rgba(26,115,232,1);
+    color: white;
+    border-color: rgba(26,115,232,1);
+}
+.step-circle.done {
+    background: rgba(52,168,83,0.85);
+    color: white;
+    border-color: rgba(52,168,83,0.85);
+}
+.step-label {
+    font-size: 0.70rem;
+    text-align: center;
+    margin-top: 5px;
+    opacity: 0.8;
+    max-width: 76px;
+    line-height: 1.3;
+}
+.step-line {
+    flex: 1;
+    height: 2px;
+    background: rgba(26,115,232,0.18);
+    margin-top: 14px;
+    min-width: 16px;
+}
+.step-line.done { background: rgba(52,168,83,0.55); }
+
+/* ── Kamera: batasi lebar via CSS key .st-key-cam_live ──────────
+   Efek scan-pulse pada gambar kamera saat aktif.               */
+div[data-testid="stVerticalBlock"].st-key-cam_live img {
+    border-radius: 10px;
+    max-width: 560px;
+    animation: scan-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes scan-pulse {
+    0%   { box-shadow: 0 0 0 0   rgba(26,115,232,0.55); }
+    55%  { box-shadow: 0 0 0 9px rgba(26,115,232,0.0);  }
+    100% { box-shadow: 0 0 0 0   rgba(26,115,232,0.0);  }
+}
+
+/* Batas lebar gambar lain (register thumbnails, dsb.) */
+div[data-testid="stImage"] img {
+    border-radius: 8px;
+}
+
+/* ── Kalender: highlight hari ini via key terstruktur ────────────
+   Tombol dengan key yang mengandung "cal_today" diberi border
+   biru; Streamlit menambah class .st-key-{key} pada elemen.   */
+div[data-testid="stButton"][class*="st-key-cal_today"] > button {
+    border: 2px solid rgba(26,115,232,0.75) !important;
+    font-weight: 700 !important;
+}
+
+/* ── Tabel History (fallback jika pyarrow tidak kompatibel) ──────── */
+.history-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid rgba(128,128,128,0.2);
+    border-radius: 8px;
+    margin: 10px 0;
+}
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.825rem;
+    line-height: 1.5;
+}
+.history-table th {
+    background: rgba(128,128,128,0.08);
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid rgba(128,128,128,0.2);
+}
+.history-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(128,128,128,0.08);
+}
+.history-table tr:hover {
+    background: rgba(128,128,128,0.04);
+}
+

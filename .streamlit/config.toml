@@ -1,0 +1,8 @@
+# Konfigurasi tema Streamlit — hanya warna aksen dan font sistem.
+# Pengguna tetap bisa toggle tema terang/gelap via kanan atas.
+[theme]
+primaryColor = "#1A73E8"
+font         = "sans serif"
+
+[browser]
+gatherUsageStats = false
